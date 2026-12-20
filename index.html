@@ -62,8 +62,13 @@
 
             document.getElementById("login-screen").style.display = "none";
 
+            // Load the TeaVM compiled output — this is what the original port does
             var script = document.createElement("script");
             script.src = "classes.js";
+            script.onload = function() {
+                // TeaVM will automatically find window.eaglercraftOpts and start
+                console.log("TeaVM loaded successfully");
+            };
             document.body.appendChild(script);
         }
     </script>
