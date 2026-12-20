@@ -1,76 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Eaglercraft 1.21.1</title>
-    <style>
-        #login-screen {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: #333;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-        }
-        #login-box {
-            background: #555;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        #login-box input {
-            display: block;
-            margin: 10px auto;
-            padding: 8px;
-            width: 250px;
-        }
-        #login-box button {
-            padding: 10px 30px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-    <div id="login-screen">
-        <div id="login-box">
-            <h2>Eaglercraft 1.21.1</h2>
-            <input type="text" id="username" placeholder="Username" />
-            <input type="password" id="password" placeholder="Password" />
-            <button onclick="doLogin()">Play</button>
-        </div>
-    </div>
+<script>
+    function doLogin() {
+        var username = document.getElementById("username").value;
+        var password = document.getElementById("password").value;
 
-    <div id="game_frame"></div>
+        // Store credentials in localStorage
+        localStorage.setItem("eagler_username", username);
+        localStorage.setItem("eagler_password", password);
 
-    <script>
-        function doLogin() {
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
+        window.eaglercraftOpts = {
+            container: "game_frame",
+            assetsURI: "assets/",
+            localesURI: "lang/",
+            worldsDB: "worlds",
+            username: username,
+            password: password,
+            relays: [
+                { addr: "wss://relay.deev.is/", comment: "lax1dude relay #1" },
+                { addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2" }
+            ]
+        };
 
-            window.eaglercraftOpts = {
-                container: "game_frame",
-                assetsURI: "assets/",
-                localesURI: "lang/",
-                worldsDB: "worlds",
-                username: username,
-                password: password,
-                relays: [
-                    { addr: "wss://relay.deev.is/", comment: "lax1dude relay #1" },
-                    { addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2" }
-                ]
-            };
+        document.getElementById("login-screen").style.display = "none";
 
-            document.getElementById("login-screen").style.display = "none";
-
-            // Load the TeaVM compiled output — this is what the original port does
-            var script = document.createElement("script");
-            script.src = "classes.js";
-            script.onload = function() {
-                // TeaVM will automatically find window.eaglercraftOpts and start
-                console.log("TeaVM loaded successfully");
-            };
-            document.body.appendChild(script);
-        }
-    </script>
-</body>
-</html>
+        var script = document.createElement("script");
+        script.src = "classes.js";
+        document.body.appendChild(script);
+    }
+</script>
